@@ -1,12 +1,16 @@
 import pnLogo from "./assets/pn-logo.png";
+import Header from "./components/header.jsx";
+import Scores from "./components/Scores.jsx";
+import { HTML_RESULTS } from "./data.js";
+
 
 function App() {
+  const batch_name="CADT_Class";
   return (
     <>
-      <header id="header">
-        <img src={pnLogo} alt="PN Logo" />
-        <h1>Students results for (fake batch name))</h1>
-      </header>
+
+      <Header name_batch={batch_name}/>{/* step 1 */}
+      <Scores courseName="HTML" courseResults={HTML_RESULTS}></Scores>{/*Step 2*/}
 
       <main className="scores-container">
         <div class="scores">

@@ -10,6 +10,11 @@
 * {
   box-sizing: border-box;
 }
+.t-active {
+
+  color: rgb(255, 140, 0);
+}
+
 
 body {
   margin: 0;
