@@ -7,6 +7,27 @@
    </>
   )
  }
+ function Statistic({data}){ // step 4 bonus
+  console.log(data);
+  let Average = ((data.reduce((sum,data)=>sum+data.score,0))/data.length).toFixed(1)
+  const Min = Math.min(...data.map((item=>item.score )));
+  const Max = Math.max(...data.map((item=>item.score)));
+  return(
+    <div style={{backgroundColor:"white"}}>
+      <tr>
+        <td>Avg</td>
+        <td>Min</td>
+        <td>Max</td>
+      </tr>
+      <tr >
+        <td>{Average}</td>
+        <td>{Min}</td>
+        <td>{Max}</td>
+      </tr>
+    </div>
+  )
+
+ }
  function Scores (data){
  return(
   <>
@@ -29,6 +50,7 @@
                 <ColorDecission value={val.score}/>    
               </tr>
              )}
+             <Statistic data={data.courseResults}/>
             </tbody>
           </table>
         </div>
